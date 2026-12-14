@@ -16,4 +16,9 @@ export default defineConfig({
   // source run only. tsup bundles devDependencies unless told otherwise, so without this the
   // production bundle would carry it as an unreachable chunk.
   external: [/^@eywaria-libs\/eywarian-vite(?:\/|$)/],
+  // Bundled CommonJS (`ws`, under the `@eywaria/*` sources) calls `require` for Node's own modules,
+  // which an ES module lacks: without this the build exits at start (`Dynamic require of "events"`).
+  banner: {
+    js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);",
+  },
 });
