@@ -1,0 +1,50 @@
+{
+  "name": "@eywaria-tpl-api/server",
+  "version": "1.0.0",
+  "description": "Fastify runtime adapter for the API template — HTTP routing, plugins, and process entry point",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "eywarian-node-dev --conditions=development src/index.ts",
+    "dev:tsx": "tsx watch src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-tpl-api/client": "workspace:*",
+    "@eywaria-tpl-api/core": "workspace:*",
+    "@eywaria-tpl-api/eywarian": "workspace:*",
+    "@fastify/cors": "11.2.0",
+    "@fastify/swagger": "9.7.0",
+    "@fastify/swagger-ui": "5.2.6",
+    "dotenv": "17.4.2",
+    "fastify": "5.8.5",
+    "fastify-type-provider-zod": "6.1.0"
+  },
+  "devDependencies": {
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@types/node": "22.15.21",
+    "tsup": "8.5.1",
+    "tsx": "4.22.3",
+    "typescript": "6.0.3"
+  },
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./app": {
+      "types": "./src/app.ts",
+      "import": "./src/app.ts"
+    },
+    "./ApiService": {
+      "types": "./src/ApiService.ts",
+      "import": "./src/ApiService.ts"
+    }
+  }
+}

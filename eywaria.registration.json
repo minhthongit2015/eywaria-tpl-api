@@ -1,0 +1,30 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-api",
+      "displayName": "Backend API",
+      "kind": "standalone",
+      "definitions": ["packages/eywarian/src"],
+      "layer": {
+        "mode": "inherit"
+      }
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-api-server",
+      "name": "API server",
+      "kind": "server",
+      "path": "packages/server",
+      "eywarian": "eywaria-tpl-api",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist",
+        "start": "pnpm start"
+      }
+    }
+  ]
+}
