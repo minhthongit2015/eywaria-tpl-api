@@ -118,7 +118,7 @@ jobs:
         run: |
           target="$RUNNER_TEMP/server"
           rm -rf "$target"
-          pnpm --filter "{./$EYWARIA_MEMBER/packages/server}" deploy --prod --legacy "$target"
+          pnpm --filter "{./$EYWARIA_MEMBER/packages/server}" deploy --prod --legacy --config.auto-install-peers=false "$target"
           rm -rf "$target/dist"
           mkdir -p "$target/dist"
           cp -a "$GITHUB_WORKSPACE/$EYWARIA_APP/packages/server/dist/." "$target/dist/"
