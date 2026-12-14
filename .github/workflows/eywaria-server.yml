@@ -79,14 +79,16 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       # Only the app and the workspace packages it links, with their own dependencies: the container holds every
-      # product, and this run builds one. The braces make the directory a selector the trailing dots extend.
+      # product, and this run builds one. The braces make the directory a selector the trailing dots extend, and /**
+      # takes every package under it: {./dir} alone is the one package at that folder (measured 2026-12-14: 1 of
+      # investment-desk's 11), which left a generated eywarian's own packages and the libraries they link uninstalled.
       - name: Install
         working-directory: container
         run: |
-          if ! pnpm install --frozen-lockfile --filter "{./$EYWARIA_MEMBER}..."; then
+          if ! pnpm install --frozen-lockfile --filter "{./$EYWARIA_MEMBER/**}..."; then
             echo "::warning::The lockfile does not list this app or disagrees with a member's package.json, so this installs without it."
             node scripts/ci.cjs drop-absent-links
-            pnpm install --no-frozen-lockfile --filter "{./$EYWARIA_MEMBER}..."
+            pnpm install --no-frozen-lockfile --filter "{./$EYWARIA_MEMBER/**}..."
           fi
       # The token is in git's settings until here. What runs from now on is the app's own build.
       - name: Put the container token away
